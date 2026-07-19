@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --card: rgba(255, 255, 255, 0.7);
+    --card-hover: rgba(255, 255, 255, 0.9);
+    --border: rgba(226, 232, 240, 0.8);
+  }
+
+  .dark {
+    --background: #090d16;
+    --foreground: #f8fafc;
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+    --card: rgba(17, 24, 39, 0.7);
+    --card-hover: rgba(17, 24, 39, 0.9);
+    --border: rgba(255, 255, 255, 0.08);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-300;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card backdrop-blur-glass border border-border shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl transition-all duration-300;
+  }
+  
+  .glass-panel:hover {
+    @apply bg-card-hover -translate-y-1 shadow-[0_20px_40px_rgba(0,0,0,0.08)];
+  }
+
+  .glass-input {
+    @apply w-full px-4 py-3 bg-white/50 border border-slate-200/80 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-primary outline-none transition-all duration-200;
+  }
+
+  .glass-btn-primary {
+    @apply w-full bg-primary hover:bg-primary-hover text-white font-semibold py-3 px-4 rounded-xl transition-all shadow-[0_4px_20px_rgba(99,102,241,0.25)] hover:shadow-[0_4px_30px_rgba(99,102,241,0.4)] active:scale-[0.98];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 99px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
